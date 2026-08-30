@@ -1,0 +1,92 @@
+{
+  "project": "java-dsa-study",
+  "language": ".java",
+  "depth": "入门到高级",
+  "toolchain": "Java 25 (OpenJDK)；单文件多类 `javac -d <out> 文件.java && java -cp <out> 主类名`。每个数据结构/算法独立可运行，自带 main 演示。",
+  "note": "Java 数据结构与算法入门到高级，主线：复杂度分析 → 线性结构 → 哈希/树 → 排序/查找/字符串 → 递归分治/图 → 贪心/DP → 高级结构。按 入门→进阶→高级 层次递进。数据结构尽量手写实现。不含：第三方库、竞赛级深水区(斜率优化/四边形不等式/数位DP 等，仅速查提及)、并发数据结构深水区。",
+  "revision": "经 2 agent 审查修订：补字符串匹配(KMP/Rabin-Karp)、线段树与树状数组、位运算技巧、强连通分量/二分图匹配、分支限界、查找扩深(插值/斐波那契)、外部排序速查；递归与分治前移到树之前(避免先用后学)；排序前移到图算法之前(Kruskal/拓扑依赖)；补依赖(ch04→ch09 图、ch02/ch05→ch12、ch11→ch10/ch14)。",
+  "nodes": [
+    {"id":"ch01","slug":"01-complexity","title":"复杂度分析（入门）","depends_on":[],"subtopics":[
+      {"name":"时间复杂度(大O/最好最坏平均/均摊)","has_code":true},
+      {"name":"空间复杂度与时空权衡","has_code":true},
+      {"name":"主定理与递推关系(速查)","has_code":false}
+    ]},
+    {"id":"ch02","slug":"02-array-bit","title":"数组与位运算（入门）","depends_on":["ch01"],"subtopics":[
+      {"name":"动态数组手写实现(扩容/增删改查)","has_code":true},
+      {"name":"双指针/滑动窗口技巧","has_code":true},
+      {"name":"位运算技巧(异或/掩码/位压缩状态/常用 trick)","has_code":true}
+    ]},
+    {"id":"ch03","slug":"03-linkedlist","title":"链表（入门）","depends_on":["ch01"],"subtopics":[
+      {"name":"单向链表手写实现","has_code":true},
+      {"name":"双向链表与循环链表","has_code":true},
+      {"name":"链表面试题(反转/环检测/合并/中间节点)","has_code":true}
+    ]},
+    {"id":"ch04","slug":"04-stack-queue","title":"栈与队列（入门）","depends_on":["ch02","ch03"],"subtopics":[
+      {"name":"栈手写实现(数组/链表)与应用","has_code":true},
+      {"name":"队列手写实现(数组/链表/循环队列)","has_code":true},
+      {"name":"双端队列 Deque 与单调栈/单调队列","has_code":true}
+    ]},
+    {"id":"ch05","slug":"05-hashtable","title":"哈希表（进阶）","depends_on":["ch02"],"subtopics":[
+      {"name":"哈希函数与冲突解决(链地址/开放寻址)","has_code":true},
+      {"name":"哈希表手写实现与扩容 rehash","has_code":true},
+      {"name":"负载因子与性能/一致性哈希概念","has_code":false}
+    ]},
+    {"id":"ch06","slug":"06-recursion-divideconquer","title":"递归、分治与回溯（进阶）","depends_on":["ch01"],"subtopics":[
+      {"name":"递归思维与递归树分析","has_code":true},
+      {"name":"分治(归并/快排分治/最近点对)","has_code":true},
+      {"name":"回溯法(全排列/子集/N皇后)与分支限界(Branch and Bound)","has_code":true}
+    ]},
+    {"id":"ch07","slug":"07-binary-tree","title":"二叉树与遍历（进阶）","depends_on":["ch06"],"subtopics":[
+      {"name":"二叉树表示与前/中/后/层序遍历","has_code":true},
+      {"name":"递归与非递归遍历(栈模拟)","has_code":true},
+      {"name":"二叉树经典问题(深度/翻转/最近公共祖先/序列化)","has_code":true}
+    ]},
+    {"id":"ch08","slug":"08-bst-heap","title":"二叉搜索树与堆（进阶）","depends_on":["ch07"],"subtopics":[
+      {"name":"二叉搜索树 BST 实现与增删查","has_code":true},
+      {"name":"二叉堆实现与堆排序","has_code":true},
+      {"name":"优先队列与 Top-K 问题","has_code":true}
+    ]},
+    {"id":"ch09","slug":"09-balanced-tree-trie","title":"平衡树与 Trie（进阶→高级）","depends_on":["ch08"],"subtopics":[
+      {"name":"AVL 树原理与实现","has_code":true},
+      {"name":"红黑树原理(2-3-4树对应/旋转/染色)(理论+骨架)","has_code":true},
+      {"name":"Trie 前缀树实现与应用","has_code":true}
+    ]},
+    {"id":"ch10","slug":"10-sorting","title":"排序算法（进阶→高级）","depends_on":["ch02"],"subtopics":[
+      {"name":"比较排序(冒泡/选择/插入/快排/归并/堆排)","has_code":true},
+      {"name":"快排优化(三路/随机化)与归并应用(逆序对)","has_code":true},
+      {"name":"非比较排序(计数/基数/桶)与稳定性/下限/外部排序速查","has_code":true}
+    ]},
+    {"id":"ch11","slug":"11-searching-string","title":"查找与字符串匹配（进阶）","depends_on":["ch08","ch02","ch05"],"subtopics":[
+      {"name":"二分查找(标准/左边界/右边界/旋转数组)与插值/斐波那契查找","has_code":true},
+      {"name":"BST 查找与哈希查找对比","has_code":true},
+      {"name":"字符串匹配(朴素/KMP/Rabin-Karp)","has_code":true}
+    ]},
+    {"id":"ch12","slug":"12-graph-basics","title":"图的基础与遍历（高级）","depends_on":["ch07","ch04"],"subtopics":[
+      {"name":"图表示(邻接矩阵/邻接表)与 BFS","has_code":true},
+      {"name":"DFS 与连通分量/环检测","has_code":true},
+      {"name":"拓扑排序(Kahn/DFS)与 DAG","has_code":true}
+    ]},
+    {"id":"ch13","slug":"13-graph-algorithms","title":"图算法（高级）","depends_on":["ch12","ch10"],"subtopics":[
+      {"name":"最短路径(Dijkstra/Bellman-Ford/Floyd)","has_code":true},
+      {"name":"最小生成树(Prim/Kruskal)与并查集 Union-Find","has_code":true},
+      {"name":"强连通分量(Tarjan/Kosaraju)与二分图判定/匹配","has_code":true}
+    ]},
+    {"id":"ch14","slug":"14-greedy","title":"贪心算法（高级）","depends_on":["ch10","ch06"],"subtopics":[
+      {"name":"贪心策略与正确性证明(交换论证)","has_code":true},
+      {"name":"经典贪心(活动选择/霍夫曼编码/区间调度)","has_code":true}
+    ]},
+    {"id":"ch15","slug":"15-dp","title":"动态规划（高级·核心）","depends_on":["ch06"],"subtopics":[
+      {"name":"DP 基础(一维/二维/状态转移方程设计)","has_code":true},
+      {"name":"经典 DP(背包/最长子序列/编辑距离/路径)","has_code":true},
+      {"name":"DP 优化(滚动数组/状态压缩/区间DP/树形DP)与高级变体速查(数位/博弈DP)","has_code":true}
+    ]},
+    {"id":"ch16","slug":"16-advanced-structures","title":"高级数据结构（高级·深水区）","depends_on":["ch09","ch13"],"subtopics":[
+      {"name":"跳表 SkipList 实现与复杂度","has_code":true},
+      {"name":"线段树与树状数组(BIT/Fenwick)区间查询","has_code":true},
+      {"name":"LRU/LFU 缓存实现(哈希+链表)","has_code":true},
+      {"name":"布隆过滤器与位图 BitMap","has_code":true},
+      {"name":"B树/B+树与 LSM 概念(理论)","has_code":false}
+    ]}
+  ],
+  "order": ["ch01","ch02","ch03","ch04","ch05","ch06","ch07","ch08","ch09","ch10","ch11","ch12","ch13","ch14","ch15","ch16"]
+}
